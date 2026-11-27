@@ -1,20 +1,41 @@
 /*
-  Tarea 8 · DWEC · [Tu nombre y apellidos]
+  Tarea 8 · DWEC · Adrián Barbos
   recibido.html: lee lo que ha llegado por GET y lo pinta en la tabla.
   En una web real esto lo haría el servidor; aquí lo hacemos en el navegador para verlo.
 */
 
 console.log("recibido.js cargado");
 
-// location.search es la parte de la URL desde el ?, por ejemplo "?nombre=Luc%C3%ADa&taller=html"
+// location.search es la parte de la URL desde el ?
 console.log("Ha llegado:", location.search);
 
-// URLSearchParams la separa en pares nombre → valor y decodifica las tildes y los espacios.
-// El modelo: un dato suelto, por su name
+// URLSearchParams separa los datos en pares nombre y valor
 const parametros = new URLSearchParams(location.search);
 console.log("nombre =", parametros.get("nombre"));
 
-// TODO: escribe location.search en #consulta (o «(nada)» si está vacío).
-// TODO: recorre los parámetros con for (const [campo, valor] of parametros) y añade a #datos una fila <tr>
-//       por par: un <th> con el campo y un <td> con el valor (textContent: son datos de fuera, nada de innerHTML).
-// TODO: si no ha llegado ningún dato, muestra un aviso en la página.
+// Recoger los elementos del HTML
+const consulta = document.getElementById("consulta");
+const datos = document.getElementById("datos");
+
+// Mostrar los datos de la URL
+if (location.search === "") {
+  consulta.textContent = "No se ha recibido ningún dato. (nada)";
+} else {
+  consulta.textContent = location.search;
+}
+
+// Recorrer los parámetros y crear las filas de la tabla
+for (const [campo, valor] of parametros) {
+  const fila = document.createElement("tr");
+  const nombreCampo = document.createElement("th");
+  const valorCampo = document.createElement("td");
+
+  nombreCampo.textContent = campo;
+  valorCampo.textContent = valor;
+
+  fila.appendChild(nombreCampo);
+  fila.appendChild(valorCampo);
+  datos.appendChild(fila);
+
+  console.log(campo, valor);
+}

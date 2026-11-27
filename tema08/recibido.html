@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inscripción recibida · [Tu nombre]</title>
+  <title>Inscripción recibida · Adrián Barbos</title>
 
   <!-- CSS de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -14,13 +14,23 @@
 </head>
 <body>
 
-  <nav class="navbar bg-primary" data-bs-theme="dark">
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
     <div class="container">
-      <span class="navbar-brand"><i class="bi bi-person-circle"></i> [Tu nombre y apellidos]</span>
-      <span class="navbar-text">Tarea 8 · DWEC</span>
+      <a class="navbar-brand" href="#"><i class="bi bi-person"></i> Adrián Barbos</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active">DWEC Tema 8</a></li>
+        </ul>
+      </div>
     </div>
   </nav>
 
+  <!-- CABECERA -->
   <header class="bg-body-tertiary border-bottom py-4 mb-4">
     <div class="container">
       <h1 class="h2 mb-1">Inscripción recibida</h1>
@@ -28,19 +38,41 @@
     </div>
   </header>
 
+  <!-- CONTENIDO PRINCIPAL -->
   <main class="container mb-5">
     <section class="card shadow-sm">
       <div class="card-body">
-        <!-- TODO (ejercicio 3):
-             · un párrafo #consulta donde se verá la parte de la URL que empieza por ?
-             · una tabla de Bootstrap con dos columnas, «Campo (name)» y «Valor», y el <tbody id="datos"> vacío
-             · un enlace «Volver al formulario» a index.html -->
+
+        <!-- Consulta de la URL -->
+        <p id="consulta"></p>
+
+        <!-- Tabla de datos recibidos -->
+        <table class="table table-striped table-bordered">
+          <thead>
+            <tr>
+              <th>Campo (name)</th>
+              <th>Valor</th>
+            </tr>
+          </thead>
+          <tbody id="datos">
+          </tbody>
+        </table>
+
+        <!-- Volver al formulario -->
+        <a href="index.html" class="btn btn-primary">
+          Volver al formulario
+        </a>
+
       </div>
     </section>
   </main>
 
+  <!-- FOOTER -->
   <footer class="bg-body-tertiary border-top py-3">
-    <div class="container small text-body-secondary">[Tu nombre y apellidos] · DWEC 26/27 · Tarea 8</div>
+    <div class="container small text-body-secondary">
+      Adrián Barbos · DWEC 26/27 · Tarea 8
+    </div>
   </footer>
+
 </body>
 </html>
