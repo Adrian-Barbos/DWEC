@@ -3,30 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Cambia [Tu nombre] por tu nombre -->
-  <title>Inscripción · [Tu nombre]</title>
+  <title>Inscripción · Adrián Barbos</title>
 
   <!-- CSS de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Iconos de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
-  <!-- Tu JavaScript. Con defer, espera a que se lea todo el HTML antes de ejecutarse: no lo quites -->
+  <!-- JavaScript -->
   <script src="js/app.js" defer></script>
 </head>
 <body>
-
-  <!--
-    PLANTILLA DE LA TAREA 8
-    · Esta vez el formulario lo maquetas tú: aquí solo tienes el primer campo, «nombre», como modelo.
-    · Todos los campos siguen el mismo esquema:
-        <div class="mb-3">                                  ← un div por campo
-          <label for="ID" class="form-label">…</label>      ← for = el id del campo
-          <input … id="ID" name="NOMBRE" class="form-control">
-          <div class="invalid-feedback"></div>              ← aquí escribirá app.js el error
-        </div>
-    · Los id que usa el JavaScript están en el enunciado: respétalos.
-    · Todo lo que va entre [corchetes] es un hueco: sustitúyelo por lo tuyo.
-  -->
 
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
@@ -38,12 +24,11 @@
 
       <div class="collapse navbar-collapse" id="menu">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link active">DWEC Tema 6</a></li>
+          <li class="nav-item"><a class="nav-link active">DWEC Tema 8</a></li>
         </ul>
       </div>
     </div>
   </nav>
-
 
   <!-- CABECERA -->
   <header class="bg-body-tertiary border-bottom py-4 mb-4">
@@ -62,10 +47,11 @@
           <div class="card-body">
             <form id="inscripcion" action="recibido.html" method="get">
 
+              <!-- TUS DATOS -->
               <fieldset class="mb-4">
                 <legend class="fs-5 border-bottom pb-1">Tus datos</legend>
 
-                <!-- EL MODELO: un campo completo, con sus atributos de validación (ejercicio 2) -->
+                <!-- Nombre y apellidos -->
                 <div class="mb-3">
                   <label for="nombre" class="form-label">Nombre y apellidos *</label>
                   <input type="text" id="nombre" name="nombre" class="form-control" autocomplete="name"
@@ -74,56 +60,134 @@
                   <div class="invalid-feedback"></div>
                 </div>
 
-                
-                <!-- TODO: correo (email), «Repite el correo» (email2, SIN name), teléfono (telefono)
-                           y fecha de nacimiento (nacimiento). Dos por fila con la rejilla de Bootstrap. -->
-              
-              <div class="row">
+                <div class="row">
+
                   <!-- Correo electrónico -->
-                  <div class=" col-md-6 mb-3">
-                  <label for="email" class="form-label">Correo electrónico *</label>
-                  <input type="text" id="email" name="email" class="form-control" autocomplete="email"
-                         title="Introduce un correo electrónico válido.">
-                  <div class="invalid-feedback"></div>
-                </div>
-              
+                  <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label">Correo electrónico *</label>
+                    <input type="email" id="email" name="email" class="form-control" autocomplete="email"
+                           required title="Introduce un correo electrónico válido.">
+                    <div class="invalid-feedback"></div>
+                  </div>
 
-                <!-- Repite el correo electrónico -->
-                <div class=" col-md-6 mb-3">
-                  <label for="email2" class="form-label">Repite el correo *</label>
-                  <input type="text" id="email2" name="email2" class="form-control" autocomplete="email2"
-                         title="Introduce el mismo correo electrónico.">
-                  <div class="invalid-feedback"></div>
-                </div>
-              </div>
+                  <!-- Repite el correo electrónico -->
+                  <div class="col-md-6 mb-3">
+                    <label for="email2" class="form-label">Repite el correo *</label>
+                    <input type="email" id="email2" class="form-control" autocomplete="email"
+                           required title="Introduce el mismo correo electrónico.">
+                    <div class="invalid-feedback"></div>
+                  </div>
 
-            <div class="row">
-                <!-- Teléfono -->
-                 <div class="col-md-6 mb-3">
-                  <label for="email2" class="form-label">Teléfono *</label>
-                  <input type="tel" id="telefono" name="telefono" class="form-control" autocomplete="tel"
-                        pattern="[0-9]{9}"
-                         title="Introduce un número de telefono válido.">
-                  <div class="invalid-feedback"></div>
                 </div>
 
-                <!-- Fecha de nacimiento -->
-                <div class="col-md-6 mb-3">
-                <label for="nacimiento" class="form-label">Fecha de nacimiento *</label>
-                <input type="date" id="nacimiento" name="nacimiento"
-                        class="form-control" required min="1940-01-01" max="2010-12-31"
-                        title="Introduce una fecha de nacimiento válida.">
-                <div class="invalid-feedback"></div>
+                <div class="row">
+
+                  <!-- Teléfono -->
+                  <div class="col-md-6 mb-3">
+                    <label for="telefono" class="form-label">Teléfono (opcional)</label>
+                    <input type="tel" id="telefono" name="telefono" class="form-control" autocomplete="tel"
+                           pattern="[0-9]{9}"
+                           title="Introduce un número de teléfono de nueve cifras.">
+                    <div class="invalid-feedback"></div>
+                  </div>
+
+                  <!-- Fecha de nacimiento -->
+                  <div class="col-md-6 mb-3">
+                    <label for="nacimiento" class="form-label">Fecha de nacimiento *</label>
+                    <input type="date" id="nacimiento" name="nacimiento" class="form-control" autocomplete="bday"
+                           required min="1940-01-01" max="2010-12-31"
+                           title="Introduce una fecha entre el 01/01/1940 y el 31/12/2010.">
+                    <div class="invalid-feedback"></div>
+                  </div>
+
                 </div>
-            </div>
+
               </fieldset>
 
-              <!-- TODO: un segundo <fieldset> «Tu inscripción» con la modalidad (select), el taller (tres radio
-                         con el mismo name), el nivel de JavaScript (range con su <output>), los comentarios
-                         (textarea con su contador) y la casilla de las condiciones. -->
+              <!-- TU INSCRIPCIÓN -->
+              <fieldset class="mb-4">
+                <legend class="fs-5 border-bottom pb-1">Tu inscripción</legend>
 
-              <!-- TODO: los botones «Enviar inscripción» (submit) y «Borrar» (reset). -->
+                <!-- Modalidad -->
+                <div class="mb-3">
+                  <label for="modalidad" class="form-label">Modalidad *</label>
+                  <select id="modalidad" name="modalidad" class="form-select" required>
+                    <option value="">Selecciona una modalidad</option>
+                    <option value="presencial">Presencial, en el salón de actos</option>
+                    <option value="online">Online</option>
+                  </select>
+                  <div class="invalid-feedback"></div>
+                </div>
 
+                <!-- Taller de la tarde -->
+                <div class="mb-3">
+                  <p class="form-label">Taller de la tarde *</p>
+
+                  <div class="form-check">
+                    <input type="radio" id="tallerHtml" name="taller"
+                           value="html" class="form-check-input" required>
+                    <label for="tallerHtml" class="form-check-label">HTML accesible</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input type="radio" id="tallerJs" name="taller"
+                           value="javascript" class="form-check-input" required>
+                    <label for="tallerJs" class="form-check-label">JavaScript moderno</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input type="radio" id="tallerBootstrap" name="taller"
+                           value="bootstrap" class="form-check-input" required>
+                    <label for="tallerBootstrap" class="form-check-label">Bootstrap a fondo</label>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                </div>
+
+                <!-- Nivel de JavaScript -->
+                <div class="mb-3">
+                  <label for="nivel" class="form-label">
+                    Tu nivel de JavaScript: <output id="valorNivel" for="nivel">5</output> de 10
+                  </label>
+                  <input type="range" id="nivel" name="nivel" class="form-range"
+                         min="1" max="10" value="5"
+                         title="Selecciona un nivel del 1 al 10.">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <!-- Comentarios -->
+                <div class="mb-3">
+                  <label for="comentarios" class="form-label">¿Algo que debamos saber?</label>
+                  <textarea id="comentarios" name="comentarios" class="form-control"
+                            maxlength="200" rows="3"
+                            title="Máximo 200 caracteres."></textarea>
+                  <span id="contador" class="form-text">0 de 200 caracteres</span>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <!-- Condiciones -->
+                <div class="mb-3">
+                  <div class="form-check">
+                    <input type="checkbox" id="condiciones" name="condiciones"
+                           class="form-check-input" value="si" required>
+                    <label for="condiciones" class="form-check-label">
+                      Acepto las condiciones de las jornadas *
+                    </label>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                </div>
+
+              </fieldset>
+
+              <!-- Botones del formulario -->
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-primary">
+                      <i class="bi bi-send"></i> Enviar inscripción
+                  </button>
+
+                  <button type="reset" class="btn btn-outline-secondary">
+                      <i class="bi bi-eraser"></i> Borrar
+                  </button>
+                </div>
             </form>
           </div>
         </section>
@@ -135,9 +199,10 @@
     </div>
   </main>
 
+  <!-- FOOTER -->
   <footer class="bg-body-tertiary border-top py-3">
     <div class="container small text-body-secondary">
-      [Tu nombre y apellidos] · DWEC 26/27 · Tarea 8 · Las capturas, la reflexión y las fuentes están en el README.
+      Adrián Barbos · DWEC 26/27 · Tarea 8 · Las capturas, la reflexión y las fuentes están en el README.
     </div>
   </footer>
 
