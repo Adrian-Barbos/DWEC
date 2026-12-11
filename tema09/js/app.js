@@ -41,7 +41,6 @@ function formaAtributo() {
 }
 
 //Forma 2
-
 const btnPropiedad = document.getElementById("btnPropiedad");
 
 btnPropiedad.onclick = () => {
@@ -56,32 +55,23 @@ btnPropiedad.onclick = () => {
 
 
 //Forma 3
-
 const btnListener = document.querySelector("#btnListener");
 
 btnListener.addEventListener("click", () => {
-  anotar1("addEventListener: primer manejador");
-  console.log("Forma 3: primer manejador");
+  anotar1("addEventListener", "primer manejador");
 });
 
 btnListener.addEventListener("click", () => {
-  anotar1("addEventListener: segundo manejador");
-  console.log("Forma 3: segundo manejador");
+  anotar1("addEventListener", "segundo manejador");
 });
-
 
 // btnUnavez
 const btnUnaVez = document.querySelector("#btnUnaVez");
 
-
 btnUnaVez.addEventListener("click", (e) => {
-  console.log("target:", e.target);
-  console.log("currentTarget:", e.currentTarget);
-  anotar1("once: solo responde al primer clic");
+  anotar1("once", "solo responde al primer clic");
   e.currentTarget.textContent = "Ya no responde";
 }, { once: true });
-
-
 
 // Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
 function limpiarRegistro1() {
