@@ -124,11 +124,6 @@ teclas.addEventListener("keydown", (e) => {
   console.log("key", e.key, "| code:", e.code);
 })
 
-// TODO: keydown en #soloCifras. Si la tecla es un carácter (e.key.length === 1), no es una cifra y no se está
-//       pulsando Ctrl (e.ctrlKey), cancélala con e.preventDefault() y explica en #aviso2 qué ha pasado,
-//       por ejemplo: «a» no es una cifra: no se escribe. Si no, vacía #aviso2.
-//       Las teclas especiales (Backspace, Tab, las flechas) tienen nombres largos: así siguen funcionando.
-
 const soloCifras = document.querySelector("#soloCifras");
 const aviso2 = document.querySelector("#aviso2");
 
@@ -142,8 +137,6 @@ soloCifras.addEventListener("keydown", (e) => {
   }
 });
 
-// TODO: el atajo. keydown en document: si e.key es "Escape", limpia los registros de los ejercicios 1 y 3,
-//       la casilla #teclas y las etiquetas #tecla y #codigo (vuelven a «–»).
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
@@ -178,14 +171,24 @@ function anotar3(e, fase) {
   console.log(`Ejercicio 3 · ${li.textContent}`);
 }
 
-// TODO: a cada caja (#exterior, #medio, #interior: querySelectorAll y forEach) engánchale DOS manejadores de click:
-//       · uno en la fase de captura (true como tercer parámetro) que, si #verCaptura está marcada (checked),
-//         llame a anotar3(e, "captura");
-//       · otro en la de burbujeo (sin tercer parámetro) que llame a anotar3(e, "burbujeo") y que, si #pararEnMedio
-//         está marcada y la caja que escucha es #medio (e.currentTarget.id), pare la propagación con
-//         e.stopPropagation(). Para que se vea, añade « → stopPropagation()» a la última línea:
-//         registro3.lastElementChild.append(" → stopPropagation()").
+const cajas = document.querySelectorAll("#exterior, #medio, #interior");
 
+cajas.forEach((caja) => {
+  
+  caja.addEventListener("click", (e) => {
+    if (verCaptura.checked) {
+      anotar3(e, "captura");
+    }
+  }, true);
+
+  caja.addEventListener("click", (e) => {
+    anotar3(e, "burbujeo");
+    if (pararEnMedio.checked && e.currentTarget.id === "medio") {
+      e.stopPropagation();
+      registro3.lastElementChild.append(" → stopPropagation()");
+    }
+  });
+});
 
 // ============================================================
 // Ejercicio 4 · Delegación: un solo manejador para toda la lista
@@ -200,27 +203,59 @@ function actualizarTotal() {
   document.querySelector("#totalIdeas").textContent = `${hechas} de ${ideas.children.length}`;
 }
 
-// TODO: crea un <li> como los del HTML (copia sus clases) con un <span class="flex-grow-1"> para el texto y un
-//       <button type="button" class="btn-close" aria-label="Borrar">, y añádelo a #ideas.
-//       Ojo: sin addEventListener. De los clics ya se encarga la lista.
 function crearIdea(texto) {
+  const li = document.createElement("li");
+  li.className = "list-group-item d-flex align-items-center";
 
+  const span = document.createElement("span");
+  span.className = "flex-grow-1";
+  span.textContent = texto;
+
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = "btn-close";
+  boton.setAttribute("aria-label", "Borrar");
+
+  li.append(span, boton);
+  ideas.append(li);
+  console.log("Idea creada:", texto);
 }
 
-// TODO: submit de #formIdea: cancela el envío. Si #idea está vacía (trim), márcala con "is-invalid" (el aviso ya
-//       está en el HTML) y no sigas. Si no, quítale "is-invalid", llama a crearIdea(), vacía el formulario con
-//       e.target.reset() y llama a actualizarTotal().
-//       Y al escribir en #idea (evento input), quítale "is-invalid".
+const formIdea = document.querySelector("#formIdea");
 
-// TODO: la delegación. UN solo manejador de click en #ideas, no uno en cada <li>:
-//       · const li = e.target.closest("li"); si es null, no hagas nada;
-//       · si lo pulsado (e.target) tiene la clase "btn-close", borra el li con remove();
-//       · si no, alterna en el li las clases "text-decoration-line-through" y "text-body-secondary";
-//       · al final, actualizarTotal().
-//       Comprueba que funciona igual con las dos ideas del HTML que con las que añades.
+formIdea.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const texto = idea.value.trim();
+
+  if (texto === "") {
+    idea.classList.add("is-invalid");
+    console.log("Idea vacía: no se añade");
+    return;
+  }
+
+  idea.classList.remove("is-invalid");
+  crearIdea(texto);
+  e.target.reset();
+  actualizarTotal();
+});
+
+ideas.addEventListener("click", (e) => {
+  const li = e.target.closest("li");
+  if (li === null) {
+    return;
+  }
+
+  if (e.target.classList.contains("btn-close")) {
+    li.remove();
+    console.log("Idea borrada");
+  } else {
+    li.classList.toggle("text-decoration-line-through");
+    li.classList.toggle("text-body-secondary");
+    console.log("Idea tachada o destachada");
+  }
 
 actualizarTotal();
-
+});
 
 // ============================================================
 // Ejercicio 5 · Comprobador con expresiones regulares
