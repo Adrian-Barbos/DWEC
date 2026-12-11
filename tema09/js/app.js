@@ -261,29 +261,49 @@ actualizarTotal();
 // Ejercicio 5 · Comprobador con expresiones regulares
 // ============================================================
 
-// ^ y $: la expresión tiene que cubrir el texto entero, no solo un trozo
 const REGLAS = {
-  dni: /^[0-9]{8}[A-Z]$/i                                     // ya está hecha: es el modelo
-  // TODO: cp: cinco cifras y, al principio, una provincia de 01 a 52. Pista: tres posibilidades
-  //       entre paréntesis y separadas por | : 0 y una cifra de 1 a 9, de 1 a 4 y cualquier cifra, 5 y de 0 a 2.
-  // TODO: telefono: nueve cifras; la primera, 6, 7, 8 o 9.
-  // TODO: matricula: cuatro cifras, un espacio opcional (?) y tres consonantes, sin vocales, Ñ ni Q.
-  // TODO: correo: algo, una @, algo, un punto y al menos dos letras al final ({2,}, no {2,4}).
-  //       Constrúyela por partes y pruébala en regex101.com antes de ponerla aquí.
+  dni: /^[0-9]{8}[A-Z]$/i,                                     // ya está hecha: es el modelo                                  // ya está hecha: es el modelo
+  cp: /^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$/,
+  telefono: /^[6-9][0-9]{8}$/,
+  matricula: /^[0-9]{4} ?[BCDFGHJKLMNPRSTVWXYZ]{3}$/i,
+  correo: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i
 };
 
-// TODO: delegación otra vez. UN solo manejador del evento input en #comprobador (el input de los campos sube):
-//       · el campo es e.target y su expresión, REGLAS[e.target.id];
-//       · escribe la expresión en #patron con String();
-//       · si el valor (trim) está vacío, quita "is-valid" e "is-invalid" y no sigas;
-//       · si no, compruébalo con test() y pon "is-valid" o "is-invalid" (classList.toggle con segundo parámetro).
+comprobador.addEventListener("input", (e) => {
+  const regla = REGLAS[e.target.id];
+  if (regla === undefined) {
+    return;
+  }
 
-// TODO: clic en #ocultar, con la expresión /[6789][0-9]{8}/g (la g: todas las coincidencias, no solo la primera):
-//       · match() sobre el texto de #texto5 para contar los teléfonos (ojo: devuelve null si no hay ninguno);
-//       · replace() para cambiarlos por "*********" y escribir el resultado en #resultado5;
-//       · el total en #aviso5: «Teléfonos ocultados: 3.».
-//       Después prueba a quitar la g: ¿qué cambia?
+  patron.textContent = String(regla);
+  const valor = e.target.value.trim();
 
+  if (valor === "") {
+    e.target.classList.remove("is-valid", "is-invalid");
+    return;
+  }
+
+  const correcto = regla.test(valor);
+  e.target.classList.toggle("is-valid", correcto);
+  e.target.classList.toggle("is-invalid", !correcto);
+  console.log(e.target.id, "->", correcto);
+});
+
+const texto5 = document.querySelector("#texto5");
+const resultado5 = document.querySelector("#resultado5");
+const aviso5 = document.querySelector("#aviso5");
+const ocultar = document.querySelector("#ocultar");
+
+ocultar.addEventListener("click", () => {
+  const telefonos = /[6789][0-9]{8}/g;
+
+  const coincidencias = texto5.value.match(telefonos);
+  const total = coincidencias === null ? 0 : coincidencias.length;
+
+  resultado5.textContent = texto5.value.replace(telefonos, "*********");
+  aviso5.textContent = `Teléfonos ocultados: ${total}.`;
+  console.log("Teléfonos encontrados:", total);
+});
 
 // ============================================================
 // Ejercicio 6 · Preferencias en cookies
@@ -298,17 +318,18 @@ function guardarCookie(nombre, valor) {
   document.cookie = `${nombre}=${encodeURIComponent(valor)}; max-age=${TREINTA_DIAS}; path=/; SameSite=Lax`;
 }
 
-// TODO: devuelve el valor de la cookie con ese nombre, decodificado con decodeURIComponent(), o null si no está.
-//       document.cookie es un texto: "tema=oscuro; nombre=Luc%C3%ADa". Trocéalo con split("; ") y busca con
-//       find() el trozo que empieza (startsWith) por `${nombre}=`. El valor es todo lo que va detrás de ese "=":
-//       no uses split("="), que se pierde lo que haya detrás de un segundo "=".
 function leerCookie(nombre) {
+  if (!document.cookie) return null;
 
+  const prefijo = `${nombre}=`;
+  const parte = document.cookie.split("; ").find((item) => item.startsWith(prefijo));
+  if (!parte) return null;
+
+  return decodeURIComponent(parte.slice(prefijo.length));
 }
 
-// TODO: vuelve a escribir la cookie vacía, con max-age=0 y el mismo path=/.
 function borrarCookie(nombre) {
-
+  document.cookie = `${nombre}=; max-age=0; path=/; SameSite=Lax`;
 }
 
 // Ya está hecha: pone toda la página en tema claro u oscuro (el atributo data-bs-theme de Bootstrap)
@@ -316,20 +337,57 @@ function aplicarTema(tema) {
   document.documentElement.setAttribute("data-bs-theme", tema === "oscuro" ? "dark" : "light");
 }
 
-// TODO: lee las cookies "nombre" y "tema" y:
-//       · aplica el tema (si no hay cookie, el claro) y marca su botón: #temaClaro o #temaOscuro (checked);
-//       · pon el nombre en #nombre6 (o vacía la casilla si no hay);
-//       · escribe en #saludo «Hola, Lucía. Tu tema es el oscuro.» o «No hay preferencias guardadas.»;
-//       · enseña en #verCookies lo que hay en document.cookie, o «(vacío)».
 function mostrarPreferencias() {
+  const nombre = leerCookie("nombre");
+  const tema = leerCookie("tema") || "claro";
 
+  aplicarTema(tema);
+
+  const temaClaro = document.querySelector("#temaClaro");
+  const temaOscuro = document.querySelector("#temaOscuro");
+  if (tema === "oscuro") {
+    temaOscuro.checked = true;
+  } else {
+    temaClaro.checked = true;
+  }
+
+  nombre6.value = nombre || "";
+
+  const saludo = document.querySelector("#saludo");
+  if (nombre) {
+    saludo.textContent = `Hola, ${nombre}. Tu tema es el ${tema}.`;
+  } else {
+    saludo.textContent = "No hay preferencias guardadas.";
+  }
+
+  const verCookies = document.querySelector("#verCookies");
+  verCookies.textContent = document.cookie || "(vacío)";
 }
 
-// TODO: submit de #formPrefs: cancela el envío. Si #nombre6 está vacío (trim), "is-invalid" y no sigas.
-//       Si no, guarda las cookies "nombre" y "tema" (el valor del radio marcado: [name='tema']:checked)
-//       y llama a mostrarPreferencias().
+formPrefs.addEventListener("submit", (e) => {
+  e.preventDefault();
 
-// TODO: clic en #borrarPrefs: borra las dos cookies, vacía el formulario con reset() y llama a mostrarPreferencias().
+  const valorNombre = nombre6.value.trim();
+  if (!valorNombre) {
+    nombre6.classList.add("is-invalid");
+    return;
+  }
+
+  nombre6.classList.remove("is-invalid");
+  const temaSeleccionado = document.querySelector("[name='tema']:checked").value;
+
+  guardarCookie("nombre", valorNombre);
+  guardarCookie("tema", temaSeleccionado);
+  mostrarPreferencias();
+});
+
+document.querySelector("#borrarPrefs").addEventListener("click", () => {
+  borrarCookie("nombre");
+  borrarCookie("tema");
+  nombre6.classList.remove("is-invalid");
+  formPrefs.reset();
+  mostrarPreferencias();
+});
 
 // Al cargar la página: lo que haya guardado de la otra vez
 mostrarPreferencias();
