@@ -183,7 +183,7 @@ form.addEventListener("reset", () => {
 // ============================================================
 // Ejercicio 6 · Resumen con FormData
 // ============================================================
-
+22                                                            
 const verResumen = document.getElementById("verResumen");
 const resumen = document.getElementById("resumen");
 const avisoResumen = document.getElementById("avisoResumen");
