@@ -40,23 +40,62 @@ function formaAtributo() {
   anotar1("atributo onclick", "mezcla HTML y JavaScript; solo se ve en código antiguo");
 }
 
-// TODO: forma 2. Selecciona #btnPropiedad y asígnale DOS veces la propiedad onclick, cada vez con una flecha
-//       que llame a anotar1() con un texto distinto: «primer manejador» y «segundo manejador».
-//       Pulsa el botón: ¿cuántas líneas salen? ¿Por qué?
+//Forma 2
 
-// TODO: forma 3. Lo mismo con #btnListener, pero con addEventListener("click", ...) dos veces.
+const btnPropiedad = document.getElementById("btnPropiedad");
 
-// TODO: #btnUnaVez, con addEventListener y { once: true } como tercer parámetro. Al pulsarlo, anota una línea
-//       y cambia el texto del botón por «Ya no responde» con e.currentTarget.
-//       ¿Por qué e.currentTarget y no e.target? Pulsa justo en el icono y mira los dos en la consola.
+btnPropiedad.onclick = () => {
+  anotar1("propiedad .onclick", "primer manejador");
+  console.log("Asignado primer manejador con onclick");
+};
+
+btnPropiedad.onclick = () => {
+  anotar1("propiedad .onclick", "segundo manejador");
+  console.log("Asignado segundo manejador con onclick");
+};
+
+
+//Forma 3
+
+const btnListener = document.querySelector("#btnListener");
+
+btnListener.addEventListener("click", () => {
+  anotar1("addEventListener: primer manejador");
+  console.log("Forma 3: primer manejador");
+});
+
+btnListener.addEventListener("click", () => {
+  anotar1("addEventListener: segundo manejador");
+  console.log("Forma 3: segundo manejador");
+});
+
+
+// btnUnavez
+const btnUnaVez = document.querySelector("#btnUnaVez");
+
+
+btnUnaVez.addEventListener("click", (e) => {
+  console.log("target:", e.target);
+  console.log("currentTarget:", e.currentTarget);
+  anotar1("once: solo responde al primer clic");
+  e.currentTarget.textContent = "Ya no responde";
+}, { once: true });
+
+
 
 // Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
 function limpiarRegistro1() {
   registro1.textContent = "";
 }
 
-// TODO: que #limpiar1 llame a limpiarRegistro1() al pulsarlo.
+//Limpiar1 llame a limpiarRegistro1() al pulsarlo.
+const limpiar1 = document.querySelector("#limpiar1");
 
+limpiar1.addEventListener("click", (e) => {
+  e.preventDefault();
+  limpiarRegistro1();
+  console.log("Registro 1 limpiado");
+});
 
 // ============================================================
 // Ejercicio 2 · Teclado
