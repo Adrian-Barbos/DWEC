@@ -93,7 +93,7 @@ export function conCaramelo(bebida) {
   return {
     nombre: `${bebida.nombre} con caramelo`,
     precio() {
-      return bebida.precio() + 0.6;
+      return bebida.precio() + 0.5;
     }
   }
 } 

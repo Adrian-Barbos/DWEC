@@ -71,6 +71,6 @@ export function anotar(pedido) {
 }
 
 export function firmar(pedido) {
-  document.querySelector("#firma").textContent = `Te atiende Adrián · ${cuantas(pedido)} bebidas`;
+  document.querySelector("#firma").textContent = `Te atiende Adrián · ${cuantas(pedido)}`;
 }
 
