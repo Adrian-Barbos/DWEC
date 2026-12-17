@@ -46,6 +46,15 @@ class Chocolate {
 //   · this.nombre: "Especial [tu nombre]", por ejemplo "Especial Lucía";
 //   · el precio: 1 € más 0,10 € por cada letra de tu primer nombre. Lucía tiene 5 letras: return 1.5;
 
+class Especial {
+  constructor() {
+    this.nombre = "Especial Adrián";
+  }
+
+  precio() {
+    return 1.6;
+  }
+}
 
 // La Factoría: recibe el tipo como texto (el value de la carta) y devuelve la bebida.
 // Quien la llama no conoce las clases.
