@@ -48,7 +48,7 @@ export function crearBebida(tipo) {
       return new Te();
     case "chocolate":
       return new Chocolate();
-    case "especial"():
+    case "especial":
       return new Especial();
     default:
       console.error(`crearBebida: no tenemos «${tipo}» en la carta`);
