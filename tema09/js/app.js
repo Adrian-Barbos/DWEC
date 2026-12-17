@@ -127,6 +127,19 @@ soloCifras.addEventListener("keydown", (e) => {
   }
 });
 
+const soloLetras = document.querySelector("#soloLetras");
+const avisoLetras = document.querySelector("#avisoLetras");
+const letras = "abcdefghijklmnñopqrstuvwxyzABCDEFGHIJKLMNÑOPQRSTUVWXYZáéíóúÁÉÍÓÚüÜ ";
+
+soloLetras.addEventListener("keydown", (e) => {
+  if (e.key.length === 1 && !letras.includes(e.key) && !e.ctrlKey) {
+    e.preventDefault();
+    avisoLetras.textContent = `«${e.key}» no es una letra: no se escribe.`;
+    console.log("Tecla bloqueada:", e.key);
+  } else {
+    avisoLetras.textContent = "";
+  }
+});
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
@@ -246,6 +259,20 @@ ideas.addEventListener("click", (e) => {
 
 actualizarTotal();
 });
+
+ideas.addEventListener("dblclick", (e) => {
+  const li = e.target.closest("li");
+  if (li === null) {
+    return;
+  }
+
+  li.classList.toggle("bg-warning-subtle");
+  li.classList.toggle("border-warning");
+  const destacada = li.classList.contains("bg-warning-subtle");
+  console.log(destacada ? "Idea destacada con doble clic" : "Idea sin destacar");
+});
+
+
 
 // ============================================================
 // Ejercicio 5 · Comprobador con expresiones regulares
